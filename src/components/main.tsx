@@ -1,8 +1,8 @@
 import { BsGithub, BsLinkedin } from "react-icons/bs";
 import Image from "next/image";
 import image from "./images/teddy.jpg";
-import { BsChevronCompactDown } from "react-icons/bs";
-import { Link, animateScroll as scroll } from "react-scroll";
+// import { BsChevronCompactDown } from "react-icons/bs";
+// import { Link, animateScroll as scroll } from "react-scroll";
 
 export default function Main() {
   return (
@@ -10,7 +10,9 @@ export default function Main() {
       <div className="main_image">
         <Image src={image} alt="Teddy Cubaka" width="225" height="300" />
       </div>
-      <h1 className="font-bold text-4xl text-[#123853]">Teddy BIRHINGINGWA Cubaka</h1>
+      <h1 className="font-bold text-4xl text-[#123853] text-center px-5">
+        BIRHINGINGWA Cubaka Teddy
+      </h1>
       <div className="text-lg">Développeur fullstack</div>
       <div className="main_icons">
         <a
@@ -30,7 +32,7 @@ export default function Main() {
           <BsLinkedin size="30" />{" "}
         </a>
       </div>
-      <Link
+      {/* <Link
         to="about"
         style={{ color: "black" }}
         spy={true}
@@ -39,7 +41,7 @@ export default function Main() {
         duration={500}
       >
         <BsChevronCompactDown size="25" />
-      </Link>
+      </Link> */}
     </main>
   );
 }

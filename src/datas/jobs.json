@@ -1,0 +1,86 @@
+[
+  {
+    "id": "298746948427eh8972y84y2r2yr7r44r",
+    "compagny": "SYCAMORE S.A.R.L",
+    "image": null,
+    "type": "Lead Dev",
+    "tasks": [
+      "développement des apis",
+      "configuration du serveur",
+      "documentations des apis",
+      "mis à jour du système de travail pour les apis",
+      "mis à jour du pattern de développement des apis",
+      "configurations du système de CDI"
+    ],
+    "roles": ["developpeur backend", "devOps"],
+    "period": "septembre.2024 - aujourd'hui",
+    "achievements": ["DIGIPUBLIC", "Payday", "Easypay"],
+    "technologie": [
+      "Nest.js",
+      "Django",
+      "PostgreSQL",
+      "Next.js",
+      "git",
+      "github",
+      "digital ocean",
+      "Intégration I.A",
+      "Prisma",
+      "et plus"
+    ]
+  },
+  {
+    "id": "hiaf8y7w2487y2487h24r98y2r824y892r",
+    "compagny": "trans-academia",
+    "image": null,
+    "type": "Développeur Backend et DevOps",
+    "tasks": [
+      "développement des apis",
+      "configuration du serveur",
+      "documentations des apis",
+      "mis à jour du système de travail pour les apis",
+      "mis à jour du pattern de développement des apis",
+      "configurations du système de CDI"
+    ],
+    "roles": ["developpeur backend", "devOps"],
+    "period": "octobre.2023 - septembre.2024",
+    "achievements": [
+      "TAC Kelasi (apis)",
+      "TAC Inter-urbain (apis)",
+      "configuration de serveurs"
+    ],
+    "technologie": ["php", "mysql", "slim", "git", "github", "digital ocean"]
+  },
+  {
+    "id": "087623682469842396824894898974",
+    "compagny": "domesticare",
+    "image": null,
+    "type": "consultant",
+    "tasks": [
+      "développent mobile",
+      "developpement des apis",
+      "conception de système",
+      "designer des applications mobiles",
+      "service d'IT"
+    ],
+    "roles": ["developpeur mobile et backend", "devOps", "IT"],
+    "period": "juillet.2023 - septembre.2023",
+    "achievements": [
+      "Domesticare mobile application",
+      "ibnn car mobile application",
+      "conception et modélisation de ces deux application (système)",
+      "design des application"
+    ],
+    "technologie": ["figma", "uml", "flutter", "git", "github"]
+  },
+  {
+    "id": "hjwefuihye9842y894ry8928yr9u8wf89uf98u4",
+    "compagny": "brainsoft",
+    "image": null,
+    "type": "stagiaire",
+    "tasks": ["développent web", "developpement des apis"],
+    "roles": ["developpeur fullstack"],
+    "period": "mars.2023 - juin.2023",
+    "achievements": ["application serveur", "deux applications web"],
+    "technologie": ["django", "django restframework", "reactjs", "redux"]
+  }
+]

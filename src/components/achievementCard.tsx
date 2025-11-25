@@ -15,15 +15,11 @@ interface Achievement {
   };
 }
 
-type LocalStatus = {
-  status: string;
-};
-
 export default function AchievementCard({ achievement }: Achievement) {
   return (
-    <div className="w-full h-auto border border-solid border-[#123853] flex flex-col items-center p-4 rounded-md max-md:gap-2.5">
-      <div className="space_between w_max">
-        <div className="font-medium flex items-center text-[#123853]">
+    <div className="w-full h-auto border border-solid border-[#123853] flex flex-col items-center justify-between p-4 rounded-md gap-2.5">
+      <div className="flex justify-between w-full">
+        <div className="font-medium flex items-center text-[#123853] hover:font-semibold cursor-default">
           {" "}
           {achievement.name}{" "}
         </div>
@@ -48,7 +44,7 @@ export default function AchievementCard({ achievement }: Achievement) {
           <RiCodeSLine /> Code source
         </a>
       </div>
-      <div className="space_between small w_max">
+      <div className="flex justify-between w-full small">
         <span> {achievement.technologie} </span>
         <span className="color_blue meddium"> {achievement.frame} </span>
       </div>

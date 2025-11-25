@@ -1,3 +1,4 @@
+"use client";
 import Head from "next/head";
 import Navbar from "../components/navbar";
 import Main from "../components/main";
@@ -8,7 +9,6 @@ import Career from "../components/career";
 import Footer from "../components/footer";
 import { BiArrowToTop } from "react-icons/bi";
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-scroll";
 import ScrollToTop from "react-scroll-up";
 
 export default function Home() {

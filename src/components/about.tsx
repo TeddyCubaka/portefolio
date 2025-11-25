@@ -42,14 +42,16 @@ export function LocalSection({
 
 export default function About() {
   return (
-    <section className="bg-[#F5F5F5] h-auto flex flex-col" id="about">
-      <h2 className="font-bold text-3xl mb-5 text-[#123853]">
-        Que fait Teddy ?
-      </h2>
+    <section className="bg-[#F5F5F5]  h-auto flex justify-center" id="about">
+      <div className="flex flex-col w-full max-w-7xl">
+        <h2 className="font-bold text-3xl mb-5 text-[#123853]">
+          Que fait Teddy ?
+        </h2>
 
-      <LocalSection {...aboutDetails[0]} />
-      <LocalSection {...aboutDetails[1]} />
-      <LocalSection {...aboutDetails[2]} />
+        <LocalSection {...aboutDetails[0]} />
+        <LocalSection {...aboutDetails[1]} />
+        <LocalSection {...aboutDetails[2]} />
+      </div>
     </section>
   );
 }
