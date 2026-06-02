@@ -2,14 +2,41 @@
 
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-border: var(--border);
+  --color-card: var(--card);
+}
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #0f172a; /* slate-900 */
+    --primary: #0ea5e9; /* sky-500 */
+    --border: #e2e8f0; /* slate-200 */
+    --card: #f8fafc; /* slate-50 */
+  }
+  .dark {
+    --background: #0f172a; /* slate-900 */
+    --foreground: #f8fafc; /* slate-50 */
+    --primary: #38bdf8; /* sky-400 */
+    --border: #334155; /* slate-700 */
+    --card: #1e293b; /* slate-800 */
+  }
+}
 
 body {
-  margin: 0%;
-  padding: 0%;
+  margin: 0;
+  padding: 0;
   width: 100%;
   font-size: 16px;
-  font-family: "Roboto", sans-serif;
-  font-weight: 300;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-work-sans), sans-serif;
 }
 
 .strong {
@@ -245,15 +272,7 @@ section {
   height: 300px;
 }
 
-footer {
-  width: 100%;
-  height: 120px;
-  background-color: #d9d9d9;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
+
 
 .go_up_button {
   background-color: #123853;

@@ -16,17 +16,15 @@ interface LocalSectionProps {
 }
 
 const ListPuce = ({ title, content, children }: any) => {
-  let className = "text-[#f55a1b] pr-2 " + (title ? "" : "pl-5");
+  let className = "text-primary pr-2 " + (title ? "" : "pl-5");
   return (
-    <div>
+    <div className="text-foreground opacity-80">
       <span className={className}> + </span>
-      {title ? (
-        <strong>
+      {title && (
+        <strong className="text-foreground opacity-100">
           {" "}
           {title} {" : "}{" "}
         </strong>
-      ) : (
-        ""
       )}
       {content ? content : children}
     </div>
@@ -43,7 +41,7 @@ const JobDetails = ({
   const [showMore, _setShowMore] = useState<boolean>(false);
 
   return (
-    <div>
+    <div className="mt-2 text-sm md:text-base">
       <ListPuce {...{ title: "type", content: type }} />
       <ListPuce {...{ title: "roles" }}>
         {roles.map((role) => (
@@ -55,7 +53,7 @@ const JobDetails = ({
           onClick={() => {
             _setShowMore(false);
           }}
-          className="block overflow-hidden shower_animation"
+          className="block overflow-hidden shower_animation mt-2 cursor-pointer"
         >
           <ListPuce {...{ title: "réalisations" }}>
             {achievements.map((achievement) => (
@@ -80,17 +78,16 @@ const JobDetails = ({
           </ListPuce>
         </div>
       ) : (
-        "..."
+        <div className="text-foreground opacity-50 mt-2 pl-5">...</div>
       )}
-      <div className="w-full flex justify-end">
+      <div className="w-full flex justify-end mt-4">
         <button
           onClick={() => {
-            if (showMore) _setShowMore(false);
-            else _setShowMore(true);
+            _setShowMore(!showMore);
           }}
-          className="px-2 border border-[#123853] flex items-center gap-2 justify-end rounded-md hover:bg-[#123853cb] hover:text-white transition ease-in duration-500"
+          className="px-4 py-1.5 border border-border text-sm flex items-center gap-2 justify-end rounded-full text-foreground opacity-80 hover:opacity-100 hover:bg-card transition-colors duration-300"
         >
-          {showMore ? "voir moins" : "voir plus"}
+          {showMore ? "Voir moins" : "Voir plus"}
         </button>
       </div>
     </div>
@@ -109,15 +106,17 @@ export function JobCard({
   technologie,
 }: LocalSectionProps) {
   return (
-    <div className="h-fit w-full mx-4 grid grid-cols-[1fr_2.5fr] border-solid border-l-2 border-black py-5 max-md:flex max-md:flex-col max-md:py-2">
-      <div className="h-fit flex items-center gap-3 relative bottom-9 right-[13px] max-md:bottom-2.5 max-md:right-[13px] max-md:items-start">
-        <span className="h-fit text-white bg-[#1e736e] p-3 rounded-3xl"></span>
-        <span className="text-[#1e736e] text-xl font-bold md:whitespace-nowrap md:w-[150px]">
-          {compagny} {" : "} {period}{" "}
+    <div className="h-fit w-full flex flex-col gap-5 border-l-2 border-border py-6 md:py-8 pl-6 md:pl-10 relative">
+      <div className="flex items-center md:items-center gap-4 relative pr-4 ">
+        <span className="h-3 w-3 md:h-4 md:w-4 rounded-full bg-border ring-4 ring-card absolute -left-[31px] md:-left-[50px]"></span>
+        <span className="text-foreground text-lg font-semibold flex items-center gap-2">
+          <span>{compagny}</span>
+          <span className="inline text-foreground opacity-30">|</span>
+          <span className="text-sm font-normal text-foreground opacity-60">{period}</span>
         </span>
       </div>
 
-      <div className="max-md:ml-8 max-md:mr-5 pr-10 max-md:pr-1 max-md:text-justify">
+      <div className="mt-12 md:mt-0 leading-relaxed max-w-3xl">
         <JobDetails
           {...{
             id,
@@ -138,28 +137,31 @@ export function JobCard({
 
 function Jobs() {
   return (
-    <section className="bg-[#f5f5f5] min-h-[300px] h-auto" id="career">
-      <h4 className="font-bold text-xl mb-5 text-[#123853]">
-        Parcours proffessionnels
+    <div className="mt-16 w-full max-w-5xl">
+      <h4 className="font-bold text-2xl md:text-3xl mb-12 text-foreground tracking-tight">
+        Parcours professionnels
       </h4>
-      {jobsData.map((job, index) => (
-        <JobCard {...job} key={job.id} />
-      ))}
-    </section>
+      <div className="flex flex-col ml-2">
+        {jobsData.map((job, index) => (
+          <JobCard {...job} key={job.id} />
+        ))}
+      </div>
+    </div>
   );
 }
 
 export default function Career() {
   return (
-    <section className="bg-[#f5f5f5] min-h-[300px] h-auto " id="career">
-      <div className="max-w-7xl w-full flex flex-col mx-auto">
-        <h2 className="font-bold text-3xl mb-5 text-[#123853]">
+    <section className="bg-background min-h-[300px] h-auto flex flex-col items-center py-20 px-5 transition-colors duration-300" id="career">
+      <div className="w-full max-w-5xl flex flex-col">
+        <h2 className="font-bold text-3xl md:text-4xl mb-12 text-foreground tracking-tight">
           Et le parcours de Teddy ?
         </h2>
-
-        <LocalSection {...careerArray[0]} />
-        <LocalSection {...careerArray[1]} />
-        <LocalSection {...careerArray[2]} />
+        <div className="flex flex-col ml-2">
+          <LocalSection {...careerArray[0]} />
+          <LocalSection {...careerArray[1]} />
+          <LocalSection {...careerArray[2]} />
+        </div>
         <Jobs />
       </div>
     </section>

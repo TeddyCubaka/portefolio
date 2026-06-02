@@ -58,7 +58,7 @@ export default function Home() {
             <BiArrowToTop size="30" color="white" />{" "}
           </span>
         </ScrollToTop>
-        <Achievement />
+        {/* <Achievement /> */}
         <Career />
         <Skills />
         <Footer />

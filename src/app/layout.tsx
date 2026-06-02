@@ -13,17 +13,21 @@ export const metadata: Metadata = {
     "Teddy Cubaka est un  developpeur web fullstack basé en République Démocratique du Congo, en particulier à kinshasa. Il fait du DevOps et peut prendre en charge un projet de développement d'application web de la conception à la maintenance.",
 };
 
+import { ThemeProvider } from "../components/ThemeProvider";
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${font.variable} antialiased h-screen overflow-auto transition-colors duration-300`}
+        className={`${font.variable} antialiased h-screen overflow-auto transition-colors duration-300 bg-background text-foreground`}
       >
-        {children}
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange={false}>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { BsTelephone, BsCheckCircleFill } from "react-icons/bs";
+import { BsTelephone, BsCheckCircleFill, BsSun, BsMoon } from "react-icons/bs";
 import { FiCopy } from "react-icons/fi";
+import { useTheme } from "next-themes";
 
 interface CopyType {
   mail: boolean;
@@ -15,6 +16,10 @@ export default function Navbar() {
   });
   const [scrollingIsHeigh, setScrollingIsHeigh] = useState<boolean>(false);
   const [scrollHeight, setY] = useState(0);
+  const { theme, setTheme, resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
 
   const handleNavigation = useCallback(
     (e: any) => {
@@ -25,7 +30,7 @@ export default function Navbar() {
 
       setY(window.scrollY);
     },
-    [scrollHeight]
+    [scrollHeight],
   );
 
   useEffect(() => {
@@ -40,75 +45,36 @@ export default function Navbar() {
   return (
     <header
       className={
-        "bg-white w-full  text-[#123853] sticky top-0  z-20 px-5 items-center max-md:px-3 my-0" +
-        (scrollHeight > 100 ? " shadow" : "")
+        "bg-background/80 backdrop-blur-md w-full text-foreground sticky top-0 z-20 px-5 items-center max-md:px-3 my-0 transition-all duration-300 border-b " +
+        (scrollHeight > 100
+          ? " border-border shadow-lg shadow-primary/5"
+          : " border-transparent")
       }
       id="navbar"
     >
       <div className="flex justify-between items-center max-w-7xl mx-auto max-md:h-[70px]  h-[10vh] ">
-        <h1 className="font-bold text-3xl text-[#123853]">
+        <h1 className="font-bold text-2xl md:text-3xl text-foreground tracking-tight">
           {scrollHeight > 100 ? (
             <span className="shower_animation">Teddy Cubaka</span>
           ) : (
             ""
           )}
         </h1>
-        <div
-          onClick={() => {
-            if (!showContacts) setShowContacts(true);
-          }}
-          className="h-[50px] w-[50px] bg-[#123853] rounded-3xl text-white transition ease-in duration-500 flex justify-end items-start"
-        >
-          {showContacts ? (
-            <div
-              onClick={() => {
-                setShowContacts(false);
-              }}
-              className="absolute top-0 z-[5] right-0 w-screen h-screen bg-transparent "
-            ></div>
-          ) : null}
-          {showContacts ? (
-            <div className="bg-[#123853] h-fit w-fit relative rounded-3xl z-50 flex flex-col items-end p-2.5">
-              <div className="text-white">
-                <BsTelephone className="m-auto" size="30px" />
-              </div>
-              <div className="z-50 p-2.5 flex flex-col gap-5">
-                <div
-                  className="flex items-center gap-3"
-                  onClick={() => {
-                    navigator.clipboard.writeText("+243 995 867 384");
-                    setCopy({ ...copy, phone: true });
-                    setTimeout(() => setCopy({ ...copy, phone: false }), 2000);
-                  }}
-                >
-                  {copy.phone ? (
-                    <BsCheckCircleFill size={20} />
-                  ) : (
-                    <FiCopy size={20} />
-                  )}
-                  +243 995 867 384{" "}
-                </div>
-                <div
-                  className="flex items-center gap-3"
-                  onClick={() => {
-                    navigator.clipboard.writeText("teddycubaka96@gmail.com");
-                    setCopy({ ...copy, mail: true });
-                    setTimeout(() => setCopy({ ...copy, mail: false }), 2000);
-                  }}
-                >
-                  {copy.mail ? (
-                    <BsCheckCircleFill size={20} />
-                  ) : (
-                    <FiCopy size={20} />
-                  )}
-                  teddycubaka96@gmail.com{" "}
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="h-[50px] w-[50px] flex justify-center items-center text-white">
-              <BsTelephone className="m-auto" size="30px" />
-            </div>
+        <div className="flex items-center gap-4">
+          {mounted && (
+            <button
+              onClick={() =>
+                setTheme(resolvedTheme === "dark" ? "light" : "dark")
+              }
+              className="p-2.5 rounded-full bg-card text-foreground hover:bg-border transition-colors"
+              aria-label="Toggle Theme"
+            >
+              {resolvedTheme === "dark" ? (
+                <BsSun size="20" />
+              ) : (
+                <BsMoon size="20" />
+              )}
+            </button>
           )}
         </div>
       </div>

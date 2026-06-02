@@ -17,23 +17,25 @@ export function LocalSection({
 }: LocalSectionProps) {
   const Icon = icon;
   return (
-    <div className="h-fit w-full mx-5 grid grid-cols-[1fr_2.6fr] border-solid border-l-2 border-black py-5 max-md:flex max-md:flex-col max-md:py-0">
-      <div className="h-fit flex items-center gap-3 relative bottom-5 right-[22px] max-md:bottom-0">
-        <span className="h-fit text-white bg-[#1e736e] p-3 rounded-3xl">
-          <Icon size="20px" color="white" />
+    <div className="h-fit flex flex-col gap-5 w-full border-l-2 border-border py-6 md:py-8 pl-6 md:pl-10 relative">
+      <div className="flex items-center gap-4 relative pr-4">
+        <span className="flex items-center absolute max-md:-left-[45px] -left-[60px] justify-center h-10 w-10 text-foreground bg-card rounded-full border border-border">
+          <Icon size="20px" />
         </span>
-        <span className="text-[#1e736e] text-xl font-bold ">{name}</span>
+        <span className="text-foreground text-lg font-semibold text-wrap">
+          {name}
+        </span>
       </div>
 
-      <div className="max-md:ml-8 max-md:mr-5 pr-10 max-md:pr-1 max-md:text-justify">
+      <div className="text-foreground opacity-80 leading-relaxed max-w-3xl">
         <p>{content}</p>
-        {subContent ? (
-          <span className="block mt-2.5">
-            <strong> Technologies : </strong>
+        {subContent && (
+          <p className="mt-3 text-sm">
+            <strong className="text-foreground opacity-100 font-medium">
+              Technologies :{" "}
+            </strong>
             {subContent}
-          </span>
-        ) : (
-          ""
+          </p>
         )}
       </div>
     </div>
@@ -42,15 +44,19 @@ export function LocalSection({
 
 export default function About() {
   return (
-    <section className="bg-[#F5F5F5]  h-auto flex justify-center" id="about">
-      <div className="flex flex-col w-full max-w-7xl">
-        <h2 className="font-bold text-3xl mb-5 text-[#123853]">
+    <section
+      className="bg-card h-auto flex justify-center py-20 px-5 transition-colors duration-300"
+      id="about"
+    >
+      <div className="flex flex-col w-full max-w-5xl">
+        <h2 className="font-bold text-3xl md:text-4xl mb-12 text-foreground tracking-tight">
           Que fait Teddy ?
         </h2>
-
-        <LocalSection {...aboutDetails[0]} />
-        <LocalSection {...aboutDetails[1]} />
-        <LocalSection {...aboutDetails[2]} />
+        <div className="flex flex-col ml-2">
+          <LocalSection {...aboutDetails[0]} />
+          <LocalSection {...aboutDetails[1]} />
+          <LocalSection {...aboutDetails[2]} />
+        </div>
       </div>
     </section>
   );

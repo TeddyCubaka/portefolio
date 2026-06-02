@@ -1,7 +1,7 @@
 [
 	{
 		"name": "Quiz App",
-		"description": "Ceci est une mini quiz sur les connaissances basiques javascript.",
+		"description": "Ceci est un mini quiz sur les connaissances basiques javascript.",
 		"type": "Monopage",
 		"technologie": "HTML, CSS, Vanilla Javascript",
 		"link": "https://teddycubaka.github.io/Quiz-App/",
@@ -11,7 +11,7 @@
 	},
 	{
 		"name": "Pseudo coding",
-		"description": "Faites d'être un hacker. Écrivez tous ce que vous voulez et allez plus loin",
+		"description": "Faites semblant d'être un hacker. Écrivez tout ce que vous voulez et allez plus loin",
 		"type": "Monopage",
 		"technologie": "HTML, CSS, Vanilla Javascript",
 		"link": " https://teddycubaka.github.io/pseudo-code/",
@@ -24,7 +24,7 @@
 		"description": "Créer des pseudo contacts. Créez-les, modifiez-les et supprimez-les",
 		"type": "Monopage",
 		"technologie": "HTML, CSS, Vanilla Javascript",
-		"link": "teddycubaka.github.io/page-contact/",
+		"link": "https://teddycubaka.github.io/page-contact/",
 		"sourceCode": "https://github.com/TeddyCubaka/page-contact.git",
 		"frame": "Pédagogique",
 		"status": "en dev"
@@ -41,7 +41,7 @@
 	},
 	{
 		"name": "Daily algorithm",
-		"description": "Un repository des codes où contenant la résolutions des algorithmes que je résouds régulièrement.",
+		"description": "Un dépôt de code contenant la résolution d'algorithmes que je résous régulièrement.",
 		"type": "Code",
 		"technologie": "Python et Typescript",
 		"link": "",
@@ -51,7 +51,7 @@
 	},
 	{
 		"name": "Kisodo app",
-		"description": "Cette application gère le chat en temps réel. Il peut-être comparer à whatsapp. Ceci est la partie client.",
+		"description": "Cette application gère le chat en temps réel. Elle peut être comparée à WhatsApp. Ceci est la partie client.",
 		"type": "Application web",
 		"technologie": "React (create-react-app), socket-io et cloudinary",
 		"link": "",

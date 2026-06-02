@@ -8,24 +8,26 @@ interface LocalProps {
 
 function Skill({ name, Icon, color }: LocalProps) {
   return (
-    <div className="group cursor-default w-[100px] h-[100px] max-md:w-[85px] max-md:h-[85px] border border-[#123853] rounded-md text-center flex flex-col justify-evenly items-center skill_card hover:bg-[#123853cb] hover:text-white transition ease-in duration-500">
+    <div className="group cursor-default w-[100px] h-[100px] md:w-[120px] md:h-[120px] border border-foreground rounded-xl text-center flex flex-col justify-center items-center gap-3 bg-card hover:bg-background hover:border-primary transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
       <Icon
-        className="text-[#123853] group-hover:scale-110 group-hover:transition group-hover:ease-in group-hover:duration-500 group-hover:text-white"
+        className="text-foreground/80 group-hover:text-primary transition-colors duration-300"
         size="40"
       />
-      <span style={{ textAlign: "center" }}> {name} </span>
+      <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors duration-300">
+        {name}
+      </span>
     </div>
   );
 }
 
 export default function Skills() {
   return (
-    <section id="skills">
-      <div className="max-w-7xl w-full mx-auto">
-        <h2 className="font-bold text-3xl mb-5 text-[#123853]">
+    <section id="skills" className="py-20 px-4 bg-background transition-colors duration-300">
+      <div className="max-w-5xl w-full mx-auto flex flex-col items-center">
+        <h2 className="font-bold text-3xl md:text-4xl mb-12 text-foreground tracking-tight text-center">
           Voici ce que peut faire Teddy
         </h2>
-        <div className="flex flex-wrap justify-center gap-5">
+        <div className="flex flex-wrap justify-center gap-6">
           {skills.map((data, index) => (
             <Skill
               name={data.name}

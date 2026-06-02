@@ -17,36 +17,35 @@ interface Achievement {
 
 export default function AchievementCard({ achievement }: Achievement) {
   return (
-    <div className="w-full h-auto border border-solid border-[#123853] flex flex-col items-center justify-between p-4 rounded-md gap-2.5">
-      <div className="flex justify-between w-full">
-        <div className="font-medium flex items-center text-[#123853] hover:font-semibold cursor-default">
-          {" "}
-          {achievement.name}{" "}
+    <div className="w-full h-full border border-border bg-card flex flex-col justify-between p-6 rounded-xl gap-4 hover:border-primary hover:bg-background transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
+      <div className="flex justify-between w-full items-start gap-2">
+        <div className="font-semibold text-lg text-foreground cursor-default">
+          {achievement.name}
         </div>
-
-        <span className="border border-[#123853cb] px-2 py-1 rounded-2xl flex items-center gap-2.5 text-sm hover:bg-[#123853cb] hover:text-white transition ease-in duration-500 cursor-default">{achievement.status}</span>
+        <span className="border border-primary/30 px-3 py-1 rounded-full text-xs text-primary bg-primary/10 cursor-default whitespace-nowrap">
+          {achievement.status}
+        </span>
       </div>
-      <div className="w_max"> {achievement.description} </div>
-      <div className="flex justify-between w-full">
-        {achievement.link.length > 1 ? (
-          <a className="w-full underline flex flex-row items-center justify-center gap-2 " href={achievement.link}>
-            {" "}
-            <IoOpenOutline /> Site web
+      <div className="text-foreground opacity-70 text-sm flex-grow"> {achievement.description} </div>
+      <div className="flex flex-col gap-2 mt-2">
+        <div className="flex justify-between w-full text-sm">
+          {achievement.link.length > 1 ? (
+            <a className="w-full text-primary hover:opacity-80 flex flex-row items-center justify-center gap-2 transition-opacity" href={achievement.link} target="_blank" rel="noreferrer">
+              <IoOpenOutline size={16} /> Visiter
+            </a>
+          ) : (
+            <span className="w-full text-foreground opacity-50 flex flex-row items-center justify-center gap-2">
+              <IoOpenOutline size={16} /> Indisponible
+            </span>
+          )}
+          <a className="w-full text-foreground opacity-80 hover:opacity-100 flex flex-row items-center justify-center gap-2 transition-opacity" href={achievement.sourceCode} target="_blank" rel="noreferrer">
+            <RiCodeSLine size={18} /> Code source
           </a>
-        ) : (
-          <span className="w-full flex flex-row items-center justify-center gap-2 ">
-            <IoOpenOutline />
-            Site indisponible
-          </span>
-        )}
-        <a className="w-full underline flex flex-row items-center justify-center gap-2 " href={achievement.sourceCode}>
-          {" "}
-          <RiCodeSLine /> Code source
-        </a>
-      </div>
-      <div className="flex justify-between w-full small">
-        <span> {achievement.technologie} </span>
-        <span className="color_blue meddium"> {achievement.frame} </span>
+        </div>
+        <div className="flex justify-between w-full text-xs mt-3 pt-3 border-t border-border">
+          <span className="text-foreground opacity-60 truncate mr-2"> {achievement.technologie} </span>
+          <span className="text-primary whitespace-nowrap"> {achievement.frame} </span>
+        </div>
       </div>
     </div>
   );

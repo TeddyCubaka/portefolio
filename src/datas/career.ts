@@ -17,7 +17,7 @@ const careerArray: DescriptiveButton[] = [
 		name: "Scolaire",
 		icon: TbSchoolOff,
 		content:
-			"Teddy a fait ses études humanitaires au collège saint Paul Bukavu, au Sud-Kivu. Il a finit en option mathématique et physique avec un diplôme de 60%. Après avoir obtenu son diplôme d'État, Teddy est venu à Kinshasa pour poursuivre ses études supérieurs. Il a commencé en BTP, avant de découvrir et de tomber amoureux de la programmation. Une année après son arrivé à kinshasa il a changé de faculté et s'est lancé dans le dévéloppement web.",
+			"Teddy a fait ses études secondaires (humanités) au collège Saint-Paul de Bukavu, au Sud-Kivu. Il a fini en option mathématique et physique avec un diplôme de 60%. Après avoir obtenu son diplôme d'État, Teddy est venu à Kinshasa pour poursuivre ses études supérieures. Il a commencé en BTP, avant de découvrir et de tomber amoureux de la programmation. Une année après son arrivée à Kinshasa, il a changé de faculté et s'est lancé dans le développement web.",
 		mobileName: "Scolaire",
 	},
 	{
@@ -25,7 +25,7 @@ const careerArray: DescriptiveButton[] = [
 		name: "Extra-Scolaire",
 		icon: TbSchool,
 		content:
-			"En déhors de la scolarité, Teddy fait et a fait plusieurs activités. Depuis ses 11 ans, il est scout et a, bien-sûr, beaucoup très progressé dans le mouvement. Il s'est auto-formé dans plusieurs domaines, notament en Community Management, qui est le domaine extra-scolaire qu'il exerce toujours.",
+			"En dehors de la scolarité, Teddy fait et a fait plusieurs activités. Depuis ses 11 ans, il est scout et a bien sûr beaucoup progressé dans le mouvement. Il s'est auto-formé dans plusieurs domaines, notamment en Community Management, qui est le domaine extra-scolaire qu'il exerce toujours.",
 		mobileName: "Extra-Scol.",
 	},
 	{
@@ -33,7 +33,7 @@ const careerArray: DescriptiveButton[] = [
 		name: "Professionnelle",
 		icon: MdWorkOutline,
 		content:
-			"Dans le domaine de dévéloppement web, Teddy a, travaillé chez Kinshasa Digital Academy en tant que développeur fullstack et chez Brainsoft corporation en tant developpeur backend. Dans le domaine de comminuty mangement, il l'a généralement fait à la maison Jacqueline, une maison des production des jus naturels à Kinshasa.",
+			"Dans le domaine du développement web, Teddy a travaillé chez Kinshasa Digital Academy en tant que développeur fullstack et chez Brainsoft Corporation en tant que développeur backend. Dans le domaine du Community Management, il a généralement travaillé à la maison Jacqueline, une maison de production de jus naturels à Kinshasa.",
 		mobileName: "Profession.",
 	},
 ];
