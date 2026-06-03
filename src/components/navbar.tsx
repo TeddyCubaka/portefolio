@@ -3,17 +3,9 @@ import { BsTelephone, BsCheckCircleFill, BsSun, BsMoon } from "react-icons/bs";
 import { FiCopy } from "react-icons/fi";
 import { useTheme } from "next-themes";
 
-interface CopyType {
-  mail: boolean;
-  phone: boolean;
-}
 
 export default function Navbar() {
-  const [showContacts, setShowContacts] = useState(false);
-  const [copy, setCopy] = useState<CopyType>({
-    mail: false,
-    phone: false,
-  });
+
   const [scrollingIsHeigh, setScrollingIsHeigh] = useState<boolean>(false);
   const [scrollHeight, setY] = useState(0);
   const { theme, setTheme, resolvedTheme } = useTheme();

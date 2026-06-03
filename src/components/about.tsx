@@ -45,14 +45,14 @@ export function LocalSection({
 export default function About() {
   return (
     <section
-      className="bg-card h-auto flex justify-center py-20 px-5 transition-colors duration-300"
+      className="bg-card h-auto flex justify-center transition-colors duration-300"
       id="about"
     >
       <div className="flex flex-col w-full max-w-5xl">
         <h2 className="font-bold text-3xl md:text-4xl mb-12 text-foreground tracking-tight">
           Que fait Teddy ?
         </h2>
-        <div className="flex flex-col ml-2">
+        <div className="flex flex-col w-full max-md:pl-5">
           <LocalSection {...aboutDetails[0]} />
           <LocalSection {...aboutDetails[1]} />
           <LocalSection {...aboutDetails[2]} />

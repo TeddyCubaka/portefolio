@@ -106,7 +106,7 @@ export function JobCard({
   technologie,
 }: LocalSectionProps) {
   return (
-    <div className="h-fit w-full flex flex-col gap-5 border-l-2 border-border py-6 md:py-8 pl-6 md:pl-10 relative">
+    <div className="h-fit w-full flex flex-col md:gap-5 border-l-2 border-border py-6 md:py-8 pl-6 md:pl-10 relative">
       <div className="flex items-center md:items-center gap-4 relative pr-4 ">
         <span className="h-3 w-3 md:h-4 md:w-4 rounded-full bg-border ring-4 ring-card absolute -left-[31px] md:-left-[50px]"></span>
         <span className="text-foreground text-lg font-semibold flex items-center gap-2">
@@ -141,7 +141,7 @@ function Jobs() {
       <h4 className="font-bold text-2xl md:text-3xl mb-12 text-foreground tracking-tight">
         Parcours professionnels
       </h4>
-      <div className="flex flex-col ml-2">
+      <div className="flex flex-col ml-2 max-md:pl-3">
         {jobsData.map((job, index) => (
           <JobCard {...job} key={job.id} />
         ))}
@@ -157,7 +157,7 @@ export default function Career() {
         <h2 className="font-bold text-3xl md:text-4xl mb-12 text-foreground tracking-tight">
           Et le parcours de Teddy ?
         </h2>
-        <div className="flex flex-col ml-2">
+        <div className="flex flex-col  max-md:pl-5">
           <LocalSection {...careerArray[0]} />
           <LocalSection {...careerArray[1]} />
           <LocalSection {...careerArray[2]} />

@@ -16,10 +16,10 @@ export default function Main() {
   });
   return (
     <main
-      className="min-h-screen flex flex-col justify-center items-center relative overflow-hidden bg-background text-foreground transition-colors duration-300 gap-8"
+      className="flex flex-col justify-center items-center relative overflow-hidden bg-background text-foreground transition-colors duration-300 gap-8 px-5 py-30 max-md:py-20"
       id="header"
     >
-      <div className="relative w-40 h-40 md:w-96 md:h-96 rounded-[100px] overflow-hidden border border-border shadow-sm">
+      <div className="relative w-64 h-64 md:w-96 md:h-96 rounded-[100px] overflow-hidden border border-border shadow-sm">
         <Image
           src={image}
           alt="Teddy Cubaka"
@@ -30,16 +30,16 @@ export default function Main() {
 
       <div className="flex flex-col items-center gap-2">
         <h1 className="font-bold text-4xl md:text-5xl tracking-tight text-foreground text-center px-5">
-          Teddy Cubaka Birhingingwa
+          BIRHINGINGWA Cubaka Teddy
         </h1>
         <div className="text-lg md:text-xl font-light opacity-80">
           Ingénieur Web Fullstack
         </div>
       </div>
 
-      <div className="p-2.5 flex gap-5 max-md:flex-wrap max-md:justify-center">
+      <div className="flex gap-5 text-xs max-md:flex-wrap max-md:justify-center">
         <div
-          className="flex items-center gap-3 bg-foreground/10 rounded-full  px-5 py-4"
+          className="flex items-center gap-3 bg-foreground/10 rounded-full  px-4 py-3"
           onClick={() => {
             navigator.clipboard.writeText("+243 995 867 384");
             setCopy({ ...copy, phone: true });
@@ -50,7 +50,7 @@ export default function Main() {
           +243 995 867 384{" "}
         </div>
         <div
-          className="flex items-center gap-3 bg-foreground/10 rounded-full  px-5 py-4"
+          className="flex items-center gap-3 bg-foreground/10 rounded-full px-4 py-3"
           onClick={() => {
             navigator.clipboard.writeText("teddy@tcubaka.me");
             setCopy({ ...copy, mail: true });
@@ -67,7 +67,7 @@ export default function Main() {
           href="https://github.com/TeddyCubaka"
           target="_blank"
           rel="noreferrer"
-          className="p-3 bg-card rounded-full text-foreground opacity-80 hover:opacity-100 transition-colors border border-border hover:border-primary"
+          className="p-3 bg-card rounded-full dark:text-primary! text-foreground! hover:opacity-100 transition-colors border border-border hover:border-primary"
         >
           <BsGithub size="22" />
         </a>
@@ -75,7 +75,7 @@ export default function Main() {
           href="https://www.linkedin.com/in/teddy-birhingingwa-a3707a240/"
           target="_blank"
           rel="noreferrer"
-          className="p-3 bg-card rounded-full text-foreground opacity-80 hover:opacity-100 transition-colors border border-border hover:border-primary"
+          className="p-3 bg-card rounded-full dark:text-primary! text-foreground! hover:opacity-100 transition-colors border border-border hover:border-primary"
         >
           <BsLinkedin size="22" />
         </a>
