@@ -17,7 +17,7 @@ export function LocalSection({
 }: LocalSectionProps) {
   const Icon = icon;
   return (
-    <div className="h-fit flex flex-col gap-5 w-full border-l-2 border-border py-6 md:py-8 pl-6 md:pl-10 relative">
+    <div className="h-fit flex flex-col gap-5 w-full border-l-2 border-border py-5 pl-6 md:pl-10 relative">
       <div className="flex items-center gap-4 relative pr-4">
         <span className="flex items-center absolute max-md:-left-[45px] -left-[60px] justify-center h-10 w-10 text-foreground bg-card rounded-full border border-border">
           <Icon size="20px" />
@@ -27,16 +27,16 @@ export function LocalSection({
         </span>
       </div>
 
-      <div className="text-foreground opacity-80 leading-relaxed max-w-3xl">
+      <div className="text-foreground/80  leading-relaxed max-w-3xl">
         <p>{content}</p>
-        {subContent && (
+        {/*{subContent && (
           <p className="mt-3 text-sm">
-            <strong className="text-foreground opacity-100 font-medium">
-              Technologies :{" "}
+            <strong className="text-foreground opacity-100 font-bold">
+              Outils :{" "}
             </strong>
             {subContent}
           </p>
-        )}
+        )}*/}
       </div>
     </div>
   );
@@ -53,9 +53,9 @@ export default function About() {
           Que fait Teddy ?
         </h2>
         <div className="flex flex-col w-full max-md:pl-5">
-          <LocalSection {...aboutDetails[0]} />
-          <LocalSection {...aboutDetails[1]} />
-          <LocalSection {...aboutDetails[2]} />
+          {aboutDetails.map((detail, index) => (
+            <LocalSection key={index} {...detail} />
+          ))}
         </div>
       </div>
     </section>

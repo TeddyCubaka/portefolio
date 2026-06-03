@@ -1,41 +1,47 @@
 import { IconType } from "react-icons";
-import { TbSchoolOff, TbSchool } from "react-icons/tb";
+import { TbSchool, TbCertificate } from "react-icons/tb";
 import { MdWorkOutline } from "react-icons/md";
 
 export interface DescriptiveButton {
-	id: number;
-	name: string;
-	icon: IconType;
-	content: string;
-	mobileName: string;
-	subContent?: string;
+  id: number;
+  name: string;
+  icon: IconType;
+  content: string;
+  mobileName: string;
+  subContent?: string;
 }
 
 const careerArray: DescriptiveButton[] = [
-	{
-		id: 0,
-		name: "Scolaire",
-		icon: TbSchoolOff,
-		content:
-			"Teddy a fait ses études secondaires (humanités) au collège Saint-Paul de Bukavu, au Sud-Kivu. Il a fini en option mathématique et physique avec un diplôme de 60%. Après avoir obtenu son diplôme d'État, Teddy est venu à Kinshasa pour poursuivre ses études supérieures. Il a commencé en BTP, avant de découvrir et de tomber amoureux de la programmation. Une année après son arrivée à Kinshasa, il a changé de faculté et s'est lancé dans le développement web.",
-		mobileName: "Scolaire",
-	},
-	{
-		id: 1,
-		name: "Extra-Scolaire",
-		icon: TbSchool,
-		content:
-			"En dehors de la scolarité, Teddy fait et a fait plusieurs activités. Depuis ses 11 ans, il est scout et a bien sûr beaucoup progressé dans le mouvement. Il s'est auto-formé dans plusieurs domaines, notamment en Community Management, qui est le domaine extra-scolaire qu'il exerce toujours.",
-		mobileName: "Extra-Scol.",
-	},
-	{
-		id: 2,
-		name: "Professionnelle",
-		icon: MdWorkOutline,
-		content:
-			"Dans le domaine du développement web, Teddy a travaillé chez Kinshasa Digital Academy en tant que développeur fullstack et chez Brainsoft Corporation en tant que développeur backend. Dans le domaine du Community Management, il a généralement travaillé à la maison Jacqueline, une maison de production de jus naturels à Kinshasa.",
-		mobileName: "Profession.",
-	},
+  {
+    id: 0,
+    name: "Parcours académique",
+    icon: TbSchool,
+    content:
+      "Teddy a effectué ses études secondaires au Collège Saint-Paul de Bukavu, dans l’option mathématique et physique. Après l’obtention de son diplôme d’État, il a poursuivi ses études supérieures à Kinshasa. Son parcours académique l’a progressivement orienté vers l’informatique, la programmation et la conception de solutions digitales.",
+    subContent:
+      "Humanités scientifiques, mathématiques, physique, études supérieures, orientation vers l’informatique.",
+    mobileName: "Études",
+  },
+  {
+    id: 1,
+    name: "Formation personnelle",
+    icon: TbCertificate,
+    content:
+      "Teddy s’est construit aussi en dehors du cadre scolaire classique. Il s’est formé de manière autonome dans plusieurs domaines liés au digital, notamment le développement web, le design, la gestion de projets et le community management. Cette capacité d’autoformation lui permet de s’adapter rapidement aux besoins d’un projet et aux évolutions technologiques.",
+    subContent:
+      "Autoformation, développement web, design, gestion de projet, community management, culture digitale.",
+    mobileName: "Formation",
+  },
+  {
+    id: 2,
+    name: "Expérience professionnelle",
+    icon: MdWorkOutline,
+    content:
+      "Teddy a travaillé sur plusieurs projets digitaux en tant que développeur fullstack et backend. Il a notamment évolué chez Trans-academia et Sycamore SARL, où il a participé à la conception, au développement et à la maintenance de solutions web. Il a également une expérience en community management, acquise dans un contexte entrepreneurial avec une maison de production de jus naturels à Kinshasa.",
+    subContent:
+      "Développement fullstack, backend, APIs, maintenance applicative, projets digitaux, community management.",
+    mobileName: "Exp.",
+  },
 ];
 
 export default careerArray;
