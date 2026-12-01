@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
-import { Work_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const font = Work_Sans({
+const font = localFont({
+  src: "./fonts/work-sans-latin.woff2",
   variable: "--font-work-sans",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Teddy Cubaka Birhingingwa",
+  title: "Teddy Cubaka — Du code. Du sens. Du caractère.",
   description:
-    "Teddy Cubaka est un  developpeur web fullstack basé en République Démocratique du Congo, en particulier à kinshasa. Il fait du DevOps et peut prendre en charge un projet de développement d'application web de la conception à la maintenance.",
+    "Teddy Cubaka Birhingingwa, ingénieur web fullstack à Kinshasa. Conseil, applications web et mobiles, architecture, UI/UX et DevOps : de votre idée à sa mise en ligne.",
+  icons: { icon: "/favicons.ico" },
 };
 
 import { ThemeProvider } from "../components/ThemeProvider";
@@ -21,11 +24,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="fr" suppressHydrationWarning>
       <body
-        className={`${font.variable} antialiased h-screen overflow-auto transition-colors duration-300 bg-background text-foreground`}
+        className={font.variable}
       >
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange={false}>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           {children}
         </ThemeProvider>
       </body>

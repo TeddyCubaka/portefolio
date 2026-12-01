@@ -1,168 +1,98 @@
-import { useState } from "react";
+"use client";
+
+import { FiArrowUpRight, FiPlus } from "react-icons/fi";
 import careerArray from "../datas/career";
-import { LocalSection } from "./about";
 import jobsData from "../datas/jobs.json";
+import "../styles/chapters.css";
 
-interface LocalSectionProps {
-  id: string;
-  compagny: string;
-  image: string | null;
-  type: string;
-  tasks: string[];
-  roles: string[];
-  period: string;
-  achievements: string[];
-  technologie: string[];
-}
+export type { DescriptiveButton } from "../datas/career";
 
-const ListPuce = ({ title, content, children }: any) => {
-  let className = "text-primary pr-2 " + (title ? "" : "pl-5");
-  return (
-    <div className="text-foreground opacity-80">
-      <span className={className}> + </span>
-      {title && (
-        <strong className="text-foreground opacity-100">
-          {" "}
-          {title} {" : "}{" "}
-        </strong>
-      )}
-      {content ? content : children}
-    </div>
-  );
-};
-
-const JobDetails = ({
-  type,
-  tasks,
-  roles,
-  achievements,
-  technologie,
-}: LocalSectionProps) => {
-  const [showMore, _setShowMore] = useState<boolean>(false);
-
-  return (
-    <div className="mt-2 text-sm md:text-base">
-      <ListPuce {...{ title: "type", content: type }} />
-      <ListPuce {...{ title: "roles" }}>
-        {roles.map((role) => (
-          <ListPuce {...{ title: "", content: role }} key={role} />
-        ))}
-      </ListPuce>
-      {showMore ? (
-        <div
-          onClick={() => {
-            _setShowMore(false);
-          }}
-          className="block overflow-hidden shower_animation mt-2 cursor-pointer"
-        >
-          <ListPuce {...{ title: "réalisations" }}>
-            {achievements.map((achievement) => (
-              <ListPuce
-                {...{ title: "", content: achievement }}
-                key={achievement}
-              />
-            ))}
-          </ListPuce>
-          <ListPuce {...{ title: "tâches" }}>
-            {tasks.map((task) => (
-              <ListPuce {...{ title: "", content: task }} key={task} />
-            ))}
-          </ListPuce>
-          <ListPuce {...{ title: "technologies" }}>
-            {technologie.map((technologie) => (
-              <ListPuce
-                {...{ title: "", content: technologie }}
-                key={technologie}
-              />
-            ))}
-          </ListPuce>
-        </div>
-      ) : (
-        <div className="text-foreground opacity-50 mt-2 pl-5">...</div>
-      )}
-      <div className="w-full flex justify-end mt-4">
-        <button
-          onClick={() => {
-            _setShowMore(!showMore);
-          }}
-          className="px-4 py-1.5 border border-border text-sm flex items-center gap-2 justify-end rounded-full text-foreground opacity-80 hover:opacity-100 hover:bg-card transition-colors duration-300"
-        >
-          {showMore ? "Voir moins" : "Voir plus"}
-        </button>
-      </div>
-    </div>
-  );
-};
+type Job = (typeof jobsData)[number];
 
 export function JobCard({
-  id,
   compagny,
-  image,
   type,
   tasks,
   roles,
   period,
   achievements,
   technologie,
-}: LocalSectionProps) {
+  startOpen = false,
+}: Job & { startOpen?: boolean }) {
   return (
-    <div className="h-fit w-full flex flex-col md:gap-5 border-l-2 border-border py-6 md:py-8 pl-6 md:pl-10 relative">
-      <div className="flex items-center md:items-center gap-4 relative pr-4 ">
-        <span className="h-3 w-3 md:h-4 md:w-4 rounded-full bg-border ring-4 ring-card absolute -left-[31px] md:-left-[50px]"></span>
-        <span className="text-foreground text-lg font-semibold flex items-center gap-2">
-          <span>{compagny}</span>
-          <span className="inline text-foreground opacity-30">|</span>
-          <span className="text-sm font-normal text-foreground opacity-60">{period}</span>
-        </span>
+    <details className="career-job" open={startOpen}>
+      <summary className="career-job-summary">
+        <div className="career-job-heading">
+          <span className="career-job-period">
+            {period.replace(/\./g, " ").replace(" - ", " — ")}
+          </span>
+          <h3>{compagny}</h3>
+          <span className="career-job-role">{type}</span>
+        </div>
+        <span className="career-job-toggle" aria-hidden="true"><FiPlus /></span>
+      </summary>
+      <div className="career-job-content">
+        <div className="career-job-roles">
+          {roles.map((role) => <span key={role}>{role}</span>)}
+        </div>
+        <div className="career-job-columns">
+          <div>
+            <h4>Les projets</h4>
+            <ul>
+              {achievements.map((achievement) => (
+                <li key={achievement}><FiArrowUpRight aria-hidden="true" />{achievement}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4>Sur le terrain</h4>
+            <ul>{tasks.map((task) => <li key={task}>{task}</li>)}</ul>
+          </div>
+        </div>
+        <div className="career-job-stack" aria-label="Technologies utilisées">
+          {technologie.map((technology) => <span key={technology}>{technology}</span>)}
+        </div>
       </div>
-
-      <div className="mt-12 md:mt-0 leading-relaxed max-w-3xl">
-        <JobDetails
-          {...{
-            id,
-            compagny,
-            image,
-            type,
-            tasks,
-            roles,
-            period,
-            achievements,
-            technologie,
-          }}
-        />
-      </div>
-    </div>
-  );
-}
-
-function Jobs() {
-  return (
-    <div className="mt-16 w-full max-w-5xl">
-      <h4 className="font-bold text-2xl md:text-3xl mb-12 text-foreground tracking-tight">
-        Parcours professionnels
-      </h4>
-      <div className="flex flex-col ml-2 max-md:pl-3">
-        {jobsData.map((job, index) => (
-          <JobCard {...job} key={job.id} />
-        ))}
-      </div>
-    </div>
+    </details>
   );
 }
 
 export default function Career() {
   return (
-    <section className="bg-background min-h-[300px] h-auto flex flex-col items-center py-20 px-5 transition-colors duration-300" id="career">
-      <div className="w-full max-w-5xl flex flex-col">
-        <h2 className="font-bold text-3xl md:text-4xl mb-12 text-foreground tracking-tight">
-          Et le parcours de Teddy ?
-        </h2>
-        <div className="flex flex-col  max-md:pl-5">
-          <LocalSection {...careerArray[0]} />
-          <LocalSection {...careerArray[1]} />
-          <LocalSection {...careerArray[2]} />
+    <section className="career-section" id="career" aria-labelledby="career-title">
+      <div className="section-shell">
+        <div className="career-heading reveal">
+          <p className="eyebrow"><span>02 / LE PARCOURS</span><span className="career-heading-line" /></p>
+          <h2 className="section-heading" id="career-title">Chaque chapitre<br />compte<span className="career-heading-dot">.</span></h2>
+          <p className="career-intro">De Bukavu à Kinshasa, j’apprends, je construis et je fais avancer les projets. Voici le chemin parcouru.</p>
         </div>
-        <Jobs />
+        <div className="career-layout">
+          <aside className="career-origins reveal" aria-label="Formation et parcours">
+            <div className="career-origins-heading">
+              <span className="career-small-star" aria-hidden="true">✳</span>
+              <h3>La curiosité<br />comme moteur.</h3>
+            </div>
+            {careerArray.map((chapter, index) => {
+              const Icon = chapter.icon;
+              return (
+                <details className="career-origin" key={chapter.id} open={index === 0}>
+                  <summary><Icon aria-hidden="true" /><span>{chapter.name}</span><FiPlus className="career-origin-plus" aria-hidden="true" /></summary>
+                  <div className="career-origin-content"><p>{chapter.content}</p>{chapter.subContent && <p className="career-origin-notes">{chapter.subContent}</p>}</div>
+                </details>
+              );
+            })}
+            <span className="career-origins-caption">APPRENDRE. ESSAYER. RECOMMENCER.</span>
+          </aside>
+          <div className="career-timeline">
+            <div className="career-timeline-caption"><span>EXPÉRIENCES PROFESSIONNELLES</span><span>2023 →</span></div>
+            {jobsData.map((job, index) => (
+              <div className="career-timeline-item reveal" key={job.id}>
+                <span className="career-timeline-marker" aria-hidden="true">{String(jobsData.length - index).padStart(2, "0")}</span>
+                <JobCard {...job} startOpen={index === 0} />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

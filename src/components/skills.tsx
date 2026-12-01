@@ -1,42 +1,52 @@
+"use client";
+
+import { useState } from "react";
+import { FiArrowDownRight } from "react-icons/fi";
 import skills from "../datas/skills";
+import "../styles/chapters.css";
 
-interface LocalProps {
-  name: string;
-  Icon: any;
-  color: string;
-}
+const development = new Set([
+  "HTML", "CSS", "JavaScript", "TypeScript", "PHP", "Python", "Node.js", "React.js",
+  "React Native", "next.js", "Django", "Passport.js", "socket.io", "Wordpress", "Vs Code",
+]);
+const infrastructure = new Set(["Git", "Github", "Gitlab", "Mongodb", "SQL", "MySQL", "Sqlite", "Ubuntu", "Linux"]);
+const categories = ["Tous", "Développement", "Données & infra", "Design & outils"] as const;
+type Category = (typeof categories)[number];
 
-function Skill({ name, Icon, color }: LocalProps) {
-  return (
-    <div className="group cursor-default w-[100px] h-[100px] md:w-[120px] md:h-[120px] border border-foreground rounded-xl text-center flex flex-col justify-center items-center gap-3 bg-card hover:bg-background hover:border-primary transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-      <Icon
-        className="text-foreground/80 group-hover:text-primary transition-colors duration-300"
-        size="40"
-      />
-      <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors duration-300">
-        {name}
-      </span>
-    </div>
-  );
+function categoryOf(name: string): Category {
+  if (development.has(name)) return "Développement";
+  if (infrastructure.has(name)) return "Données & infra";
+  return "Design & outils";
 }
 
 export default function Skills() {
+  const [selected, setSelected] = useState<Category>("Tous");
+  const visibleSkills = skills.filter((skill) => selected === "Tous" || categoryOf(skill.name) === selected);
+
   return (
-    <section id="skills" className="py-20 px-4 bg-background transition-colors duration-300">
-      <div className="max-w-5xl w-full mx-auto flex flex-col items-center">
-        <h2 className="font-bold text-3xl md:text-4xl mb-12 text-foreground tracking-tight text-center">
-          Voici ce que peut faire Teddy
-        </h2>
-        <div className="flex flex-wrap justify-center gap-6">
-          {skills.map((data, index) => (
-            <Skill
-              name={data.name}
-              color={data.color}
-              Icon={data.icon}
-              key={index}
-            />
-          ))}
+    <section id="skills" className="toolbox-section" aria-labelledby="toolbox-title">
+      <div className="section-shell">
+        <div className="toolbox-topline reveal"><p className="eyebrow">03 / LA BOÎTE À OUTILS</p><span className="toolbox-corner" aria-hidden="true"><FiArrowDownRight /></span></div>
+        <div className="toolbox-heading reveal">
+          <h2 className="section-heading" id="toolbox-title">Les bons outils.<br /><span>Les bonnes idées.</span></h2>
+          <p>Chaque projet a ses défis. Je choisis les technologies qui lui correspondent, de la première maquette à la mise en ligne.</p>
         </div>
+        <div className="toolbox-filter-row reveal">
+          <div className="toolbox-filters" role="group" aria-label="Filtrer les compétences">
+            {categories.map((category) => (
+              <button type="button" key={category} aria-pressed={selected === category} aria-controls="toolbox-skills" className={selected === category ? "toolbox-filter is-active" : "toolbox-filter"} onClick={() => setSelected(category)}>
+                {category}<span>{category === "Tous" ? skills.length : skills.filter((skill) => categoryOf(skill.name) === category).length}</span>
+              </button>
+            ))}
+          </div>
+          <p className="toolbox-count" role="status" aria-live="polite">{visibleSkills.length} outils à explorer</p>
+        </div>
+        <ul className="toolbox-skills" id="toolbox-skills" aria-label={`Compétences : ${selected}`}>
+          {visibleSkills.map(({ name, icon: Icon }, index) => (
+            <li className="toolbox-skill" key={name} style={{ animationDelay: `${Math.min(index, 12) * 24}ms` }}><Icon aria-hidden="true" /><span>{name}</span><span className="toolbox-skill-dot" aria-hidden="true" /></li>
+          ))}
+        </ul>
+        <div className="toolbox-bottomline"><span>LE CODE EST UN OUTIL.</span><span>L’IMPACT, LA FINALITÉ.</span><span aria-hidden="true">✳</span></div>
       </div>
     </section>
   );

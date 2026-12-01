@@ -15,7 +15,7 @@ export const aboutDetails: DescriptiveButton[] = [
     icon: MdOutlineTipsAndUpdates,
     name: "Conseil stratégique et technologique",
     content:
-      "Teddy accompagne les porteurs de projets et les entreprises dans leurs choix techniques. Il aide à clarifier les besoins, prioriser les fonctionnalités, choisir les bonnes technologies et éviter les décisions qui rendent un projet difficile à maintenir. Son rôle est d’apporter une vision à la fois technique, produit et stratégique.",
+      "J’accompagne les porteurs de projets et les entreprises dans leurs choix techniques. Je vous aide à clarifier vos besoins, à prioriser les fonctionnalités et à choisir les bonnes technologies pour éviter les décisions qui compliquent la maintenance. J’apporte une vision qui associe technique, produit et stratégie.",
     subContent:
       "Analyse de besoin, choix de stack, architecture logicielle, audit technique, priorisation produit, sécurité, scalabilité, amélioration de processus.",
     mobileName: "Conseil",
@@ -25,7 +25,7 @@ export const aboutDetails: DescriptiveButton[] = [
     icon: BsLaptop,
     name: "Développement web fullstack",
     content:
-      "Teddy conçoit et développe des applications web modernes, de l’interface utilisateur jusqu’à la logique serveur. Il intervient sur la structure du projet, la gestion des données, les APIs, l’authentification, les tableaux de bord et les interfaces métiers. Son approche ne se limite pas au code : il cherche à construire des systèmes clairs, maintenables et adaptés aux besoins réels du projet.",
+      "Je conçois et développe des applications web modernes, de l’interface utilisateur à la logique serveur. Je prends en charge la structure du projet, les données, les APIs, l’authentification, les tableaux de bord et les interfaces métiers. Au-delà du code, je construis des systèmes clairs, maintenables et adaptés aux besoins réels de votre projet.",
     subContent:
       "Langages : JavaScript, TypeScript, Python et PHP. Frameworks : Next.js, NestJS, Django, Slim et frameworks faits maison.",
     mobileName: "Web",
@@ -35,7 +35,7 @@ export const aboutDetails: DescriptiveButton[] = [
     icon: BiMobileAlt,
     name: "Développement mobile",
     content:
-      "Teddy développe des applications mobiles orientées usage réel, avec une attention particulière portée à la simplicité du parcours utilisateur, à la connexion avec les APIs et à la fiabilité des fonctionnalités. Il peut intervenir depuis l’analyse du besoin jusqu’à la mise en place d’une application mobile fonctionnelle.",
+      "Je développe des applications mobiles pensées pour les usages réels. Je soigne la simplicité du parcours utilisateur, la connexion avec les APIs et la fiabilité des fonctionnalités. Je peux vous accompagner de l’analyse du besoin jusqu’à la mise en place d’une application mobile fonctionnelle.",
     subContent:
       "Flutter, Dart, React Native, intégration d’APIs, authentification mobile.",
     mobileName: "Mobile",
@@ -45,7 +45,7 @@ export const aboutDetails: DescriptiveButton[] = [
     icon: MdOutlineArchitecture,
     name: "Architecture et modélisation",
     content:
-      "Avant de développer, Teddy aide à structurer l’idée, définir les entités importantes, organiser les rôles, les permissions, les workflows et les relations entre les données. Cette phase permet de construire des applications plus solides, plus faciles à maintenir et capables d’évoluer avec le temps.",
+      "Avant de développer, je vous aide à structurer votre idée et à définir les entités importantes. J’organise les rôles, les permissions, les workflows et les relations entre les données. Ces fondations permettent de construire des applications solides, faciles à maintenir et capables d’évoluer avec le temps.",
     subContent:
       "Modélisation de données, UML, workflows métiers, rôles et permissions, multi-tenant, architecture backend.",
     mobileName: "Arch",
@@ -55,7 +55,7 @@ export const aboutDetails: DescriptiveButton[] = [
     icon: FaServer,
     name: "Backend, APIs et intégrations",
     content:
-      "Teddy conçoit des backends capables de gérer les données, les utilisateurs, les permissions, les paiements, les fichiers, les notifications et les intégrations avec des services externes. Il accorde une importance particulière à la sécurité, à la cohérence des données et à la séparation claire des responsabilités dans le code.",
+      "Je conçois des backends qui gèrent les données, les utilisateurs, les permissions, les paiements, les fichiers, les notifications et les intégrations avec des services externes. Je porte une attention particulière à la sécurité, à la cohérence des données et à une séparation claire des responsabilités dans le code.",
     subContent:
       "NestJS, Django, Django REST Framework, Prisma, PostgreSQL, Supabase, Socket.IO, Passport.js, JWT, APIs REST.",
     mobileName: "API",
@@ -65,7 +65,7 @@ export const aboutDetails: DescriptiveButton[] = [
     icon: MdOutlineCloudDone,
     name: "Déploiement et maintenance",
     content:
-      "Teddy accompagne aussi la mise en ligne et la maintenance des applications. Il peut configurer l’environnement serveur, les bases de données, les conteneurs, les noms de domaine, les certificats SSL et les outils nécessaires pour garder une application accessible, stable et exploitable.",
+      "J’accompagne aussi la mise en ligne et la maintenance de vos applications. Je peux configurer l’environnement serveur, les bases de données, les conteneurs, les noms de domaine, les certificats SSL et les outils nécessaires pour garder votre application accessible, stable et exploitable.",
     subContent:
       "Docker, Docker Compose, Nginx, Linux, PostgreSQL, Redis, SSL, déploiement, maintenance applicative.",
     mobileName: "DevOps",
@@ -76,7 +76,7 @@ export const aboutDetails: DescriptiveButton[] = [
     icon: MdDesignServices,
     name: "UI, design et expérience utilisateur",
     content:
-      "Teddy conçoit des interfaces propres, structurées et adaptées au contexte métier. Son objectif n’est pas seulement de rendre une application belle, mais surtout de la rendre claire, compréhensible et agréable à utiliser. Il peut partir d’une idée, d’un schéma ou d’un besoin métier pour proposer une interface cohérente.",
+      "Je conçois des interfaces soignées, structurées et adaptées à votre contexte métier. Je cherche à créer des applications aussi belles que claires, compréhensibles et agréables à utiliser. À partir d’une idée, d’un schéma ou d’un besoin métier, je peux vous proposer une interface cohérente.",
     subContent:
       "Figma, Canva, Tailwind CSS, Material UI, design d’interface, wireframes, expérience utilisateur.",
     mobileName: "UI/UX",

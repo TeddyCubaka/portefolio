@@ -1,68 +1,56 @@
 "use client";
-import Head from "next/head";
+
+import { useEffect } from "react";
 import Navbar from "../components/navbar";
 import Main from "../components/main";
 import About from "../components/about";
-import Skills from "../components/skills";
-import Achievement from "../components/achievement";
 import Career from "../components/career";
+import Skills from "../components/skills";
 import Footer from "../components/footer";
-import { BiArrowToTop } from "react-icons/bi";
-import { useCallback, useEffect, useState } from "react";
-import ScrollToTop from "react-scroll-up";
+import { FiArrowUp } from "react-icons/fi";
 
 export default function Home() {
-  const [scrollingIsHeigh, setScrollingIsHeigh] = useState<boolean>(false);
-
-  const [y, setY] = useState(0);
-
-  const handleNavigation = useCallback(
-    (e: any) => {
-      const window = e.currentTarget;
-      if (y > (1 / 2) * window.screen.height) setScrollingIsHeigh(true);
-      else setScrollingIsHeigh(false);
-
-      setY(window.scrollY);
-    },
-    [y]
-  );
-
   useEffect(() => {
-    setY(window.scrollY);
-    window.addEventListener("scroll", handleNavigation);
-
-    return () => {
-      window.removeEventListener("scroll", handleNavigation);
+    const root = document.documentElement;
+    let frame = 0;
+    const update = () => {
+      const distance = root.scrollHeight - window.innerHeight;
+      root.style.setProperty("--page-progress", String(distance > 0 ? window.scrollY / distance : 0));
+      root.style.setProperty("--hero-scroll", String(Math.min(window.scrollY / window.innerHeight, 1.5)));
+      root.dataset.scrolled = String(window.scrollY > 500);
+      frame = 0;
     };
-  }, [handleNavigation]);
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle("is-visible", entry.isIntersecting));
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    const resizeObserver = new ResizeObserver(onScroll);
+    resizeObserver.observe(document.body);
+    update();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      resizeObserver.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   return (
     <>
-      <Head>
-        <title>Teddy Cubaka</title>
-        <meta
-          name="description"
-          content="Teddy Cubaka est Un développeur web et web mobile de Kinshasa-RD Congo. Teddy, un développeur fullstack, peut concevoir des systèmes informatiques, développer des solutions web, des applications mobiles et bien plus. "
-        />
-        <meta name="title" content="Portefolio developpeur fullstack" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
-      </Head>
-      <main className="">
-        <Navbar />
+      <a className="skip-link" href="#main-content">Aller au contenu</a>
+      <Navbar />
+      <main id="main-content">
         <Main />
         <About />
-        <ScrollToTop showUnder={160}>
-          <span className="go_up_button">
-            {" "}
-            <BiArrowToTop size="30" color="white" />{" "}
-          </span>
-        </ScrollToTop>
-        {/* <Achievement /> */}
         <Career />
         <Skills />
-        <Footer />
       </main>
+      <Footer />
+      <a className="back-to-top" href="#header" aria-label="Revenir en haut"><FiArrowUp /></a>
     </>
   );
 }

@@ -1,75 +1,40 @@
-import React, { useCallback, useEffect, useState } from "react";
-import { BsTelephone, BsCheckCircleFill, BsSun, BsMoon } from "react-icons/bs";
-import { FiCopy } from "react-icons/fi";
-import { useTheme } from "next-themes";
+"use client";
 
+import { useEffect, useState } from "react";
+import { useTheme } from "next-themes";
+import { FiArrowUpRight, FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
+
+const links = [{ href: "about", label: "Mon univers" }, { href: "career", label: "Mon parcours" }, { href: "skills", label: "Mes outils" }];
 
 export default function Navbar() {
-
-  const [scrollingIsHeigh, setScrollingIsHeigh] = useState<boolean>(false);
-  const [scrollHeight, setY] = useState(0);
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
   const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-
-  const handleNavigation = useCallback(
-    (e: any) => {
-      const window = e.currentTarget;
-      if (scrollHeight > (1 / 2) * window.screen.height)
-        setScrollingIsHeigh(true);
-      else setScrollingIsHeigh(false);
-
-      setY(window.scrollY);
-    },
-    [scrollHeight],
-  );
-
+  const { resolvedTheme, setTheme } = useTheme();
   useEffect(() => {
-    setY(window.scrollY);
-    window.addEventListener("scroll", handleNavigation);
-
-    return () => {
-      window.removeEventListener("scroll", handleNavigation);
-    };
-  }, [handleNavigation]);
-
+    setMounted(true);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) setActive(entry.target.id); });
+    }, { rootMargin: "-15% 0px -45% 0px", threshold: 0 });
+    document.querySelectorAll("#header, #about, #career, #skills, #contact").forEach((element) => observer.observe(element));
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => { observer.disconnect(); window.removeEventListener("keydown", closeOnEscape); };
+  }, []);
   return (
-    <header
-      className={
-        "bg-background/80 backdrop-blur-md w-full text-foreground sticky top-0 z-20 px-5 items-center max-md:px-3 my-0 transition-all duration-300 border-b " +
-        (scrollHeight > 100
-          ? " border-border shadow-lg shadow-primary/5"
-          : " border-transparent")
-      }
-      id="navbar"
-    >
-      <div className="flex justify-between items-center max-w-7xl mx-auto max-md:h-[70px]  h-[10vh] ">
-        <h1 className="font-bold text-2xl md:text-3xl text-foreground tracking-tight">
-          {scrollHeight > 100 ? (
-            <span className="shower_animation">Teddy Cubaka</span>
-          ) : (
-            ""
-          )}
-        </h1>
-        <div className="flex items-center gap-4">
-          {mounted && (
-            <button
-              onClick={() =>
-                setTheme(resolvedTheme === "dark" ? "light" : "dark")
-              }
-              className="p-2.5 rounded-full bg-card text-foreground hover:bg-border transition-colors"
-              aria-label="Toggle Theme"
-            >
-              {resolvedTheme === "dark" ? (
-                <BsSun size="20" />
-              ) : (
-                <BsMoon size="20" />
-              )}
-            </button>
-          )}
+    <>
+      <div className="edition-bar"><div className="section-shell"><span>DU CONGO, AVEC DU CODE <span aria-hidden="true">✳</span></span><span>UN PEU DE CRÉATIVITÉ. BEAUCOUP DE CARACTÈRE.</span></div></div>
+      <header className="site-nav">
+        <div className="section-shell nav-inner">
+          <a className="wordmark" href="#header" aria-label="Teddy Cubaka, accueil">teddy<span className="wordmark-dot">.</span><span className="wordmark-sub">CUBAKA</span></a>
+          <nav id="primary-navigation" className={`nav-links ${open ? "nav-open" : ""}`} aria-label="Navigation principale">
+            {links.map((link, index) => <a key={link.href} href={`#${link.href}`} aria-current={active === link.href ? "location" : undefined} onClick={() => setOpen(false)}><span className="nav-number">0{index + 1}</span>{link.label}</a>)}
+            <a className="button button-nav" href="#contact" onClick={() => setOpen(false)}>Et si on parlait ? <FiArrowUpRight /></a>
+          </nav>
+          <div className="nav-controls"><button className="theme-button" aria-label={mounted && resolvedTheme === "dark" ? "Activer le mode papier clair" : "Activer le mode chocolat sombre"} onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>{mounted && resolvedTheme === "dark" ? <FiSun size={18} /> : <FiMoon size={18} />}</button><button className="menu-button" aria-label={open ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)}>{open ? <FiX size={23} /> : <FiMenu size={23} />}</button></div>
         </div>
-      </div>
-    </header>
+        <div className="reading-progress" aria-hidden="true" />
+      </header>
+    </>
   );
 }
