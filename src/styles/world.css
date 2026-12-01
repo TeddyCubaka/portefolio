@@ -1,0 +1,46 @@
+.world-stage {
+  position: fixed;
+  left: 42%;
+  right: 0;
+  top: 82px;
+  bottom: 45px;
+  z-index: 1;
+  isolation: isolate;
+  overflow: visible;
+  pointer-events: none;
+  border-radius: 150px 0 0 48px;
+}
+.world-landscape { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: inherit; overflow: hidden; }
+.world-scene { opacity: 0; visibility: hidden; transition: opacity 850ms ease, visibility 0s linear 850ms; }
+.world-scene[data-active="true"] { opacity: 1; visibility: visible; transition: opacity 850ms ease, visibility 0s; }
+.world-vignette { position: absolute; inset: 0; z-index: 1; border-radius: inherit; background: linear-gradient(90deg, rgba(250,245,233,.08), transparent 12%), linear-gradient(0deg, rgba(53,33,22,.05), transparent 18%); pointer-events: none; }
+.world-gate-title { font: 650 18px var(--font-work-sans, sans-serif); letter-spacing: .9px; fill: #58402c; }
+.world-sign-label { font: 650 15px var(--font-work-sans, sans-serif); letter-spacing: 1px; fill: #6d4f36; }
+.world-domain-label { font: 650 11px var(--font-work-sans, sans-serif); letter-spacing: .8px; fill: #64472e; }
+.world-stop-label { font: 650 13px var(--font-work-sans, sans-serif); letter-spacing: 1.2px; fill: #60442e; }
+.world-stop-date { font: 500 10px var(--font-work-sans, sans-serif); letter-spacing: 1.2px; fill: #79583b; }
+.world-contact-label { font: 600 16px var(--font-work-sans, sans-serif); letter-spacing: 1.2px; fill: #6b4a33; }
+.world-discovery { transition: opacity 600ms ease; }
+.world-space-star { transition: opacity 900ms ease; }
+.world-sun { transform-origin: 792px 167px; }
+.world-contact-message { display: none; }
+.world-terminal-cursor { animation: world-terminal-blink 1.7s steps(1) infinite; }
+@keyframes world-message-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes world-terminal-blink { 0%, 64%, 100% { opacity: .9; } 65%, 99% { opacity: .15; } }
+@media (min-width: 761px) {
+  .world-clouds { translate: calc(var(--chapter-progress, 0) * -20px) 0; }
+  .world-tree { transform-box: fill-box; }
+}
+@media (max-width: 760px) {
+  .world-stage { left: 0; right: 0; top: 72px; bottom: auto; height: 40svh; border-radius: 0 0 28px 28px; }
+  .world-gate-title { font-size: 20px; }
+  .world-stop-label { font-size: 15px; }
+  .world-domain-label { font-size: 13px; }
+  .world-stop-date { font-size: 12px; }
+  .world-contact-label { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world-scene, .world-discovery, .world-space-star { transition: none; }
+  .world-contact-message, .world-terminal-cursor { animation: none; }
+  .world-clouds { translate: none; }
+}

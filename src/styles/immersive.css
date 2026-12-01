@@ -1,0 +1,122 @@
+/* The landscape is the page. Cards are discoveries within it. */
+*, *::before, *::after { border-radius: 0 !important; }
+html .world-stage { left: 0; right: 0; top: 82px; bottom: 46px; width: 100%; height: auto; }
+html .world-landscape { border-radius: 0; }
+html .world-vignette { background: linear-gradient(180deg,#f8f1e220,transparent 35%,#382a2010); }
+html .journey-chapter .journey-layout { width: 100%; padding: 0; margin: 0; height: 100%; display: block; }
+html .journey-chapter .discovery-dock { position: absolute; left: var(--dock-left, 28px); top: var(--dock-top, 180px); right: auto; bottom: auto; width: var(--dock-width, 330px); max-width: none; height: auto; max-height: var(--dock-height, 340px); padding: 0 3px 4px 0; margin: 0; overflow-y: auto; scrollbar-width: thin; overscroll-behavior: auto; pointer-events: auto; transition: left .16s linear, top .16s linear; z-index: 5; }
+html .journey-chapter .journey-layout > .journey-copy.discovery-dock { left: var(--dock-left, 28px); top: var(--dock-top, 180px); right: auto; bottom: auto; width: var(--dock-width,330px); height: auto; max-height: var(--dock-height,340px); padding: 0 3px 4px 0; }
+.discovery-card { clip-path: none !important; }
+html .journey-robot[data-robot-mode="greeting"] .robot-bubble { left: var(--greeting-left,118px); bottom: 12px; transform: none; translate: 0; }
+html .journey-robot[data-robot-mode="greeting"] .robot-bubble::after { display: none; }
+.journey-scene-heading { position: absolute; top: 111px; left: 42px; width: auto; max-width: calc(100% - 84px); margin: 0; padding: 0; pointer-events: none; color: #382a20; z-index: 4; }
+.journey-scene-heading .journey-kicker { color: #70563e; font-size: 8px; margin-bottom: 9px; }
+.journey-scene-heading h1, .journey-scene-heading h2, .journey-scene-heading .journey-title { font-family: var(--font-display); font-size: clamp(24px,2.4vw,35px); font-weight: 750; line-height: 1.1; letter-spacing: -1.2px; margin: 0; }
+.journey-scene-heading br { display: none; }
+.journey-space .journey-scene-heading { color: #f8edd6; }
+.journey-space .journey-scene-heading .journey-kicker { color: #dfbd78; }
+.journey-chapter .discovery-dock .journey-card { padding: 19px; margin: 0; background: #fffaf0f7; color: #382a20; border: 1px solid #9d75434d; box-shadow: 5px 5px 0 #382a2014; }
+.journey-chapter .discovery-dock .journey-card::before { height: 2px; left: 0; right: 0; }
+.journey-chapter .discovery-dock .journey-card h3 { font-size: 22px; line-height: 1.16; letter-spacing: -.75px; margin-bottom: 10px; }
+.journey-chapter .discovery-dock .journey-stepper { padding: 5px; margin-top: 7px; background: #fffaf0f0; }
+.journey-chapter .discovery-dock .journey-footnote { padding: 7px 8px; margin-top: 0; background: #fffaf0ed; color: #78624a; }
+.journey-chapter .discovery-dock .discovery-top { margin-bottom: 11px; }
+.journey-chapter .discovery-dock .discovery-icon { width: 32px; height: 32px; }
+.discovery-teaser { font-size: 11px !important; line-height: 1.7 !important; color: #78624a !important; }
+.discovery-open { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px; min-height: 38px; padding: 11px 0 0; margin-top: 10px; border-top: 1px solid #382a2026; background: transparent; color: #42674d; font-size: 10px; font-weight: 650; }
+.journey-chapter .discovery-dock .career-origins-link { width: 100%; background: #fffaf0ed; padding: 8px 10px; margin-top: 0; }
+.journey-chapter .discovery-dock .career-stop h3 { font-size: 27px; }
+.journey-chapter .discovery-dock .career-stop-action { margin-top: 12px; padding-top: 9px; }
+.journey-chapter .discovery-dock .toolbox-group-label { margin-top: 12px; }
+.journey-chapter .discovery-dock .toolbox-footnote { padding: 7px 10px; margin: 0; background: #fffaf0eb; color: #78624a; }
+
+/* The entrance introduces Teddy without dividing the landscape into columns. */
+html .journey-header .entry-copy { left: 42px; top: 182px; width: 320px; max-height: 320px; }
+.entry-welcome .entry-profile { padding: 0; border: 0; box-shadow: none; background: transparent; margin: 0 0 14px; gap: 13px; }
+.entry-welcome .entry-photo { width: 62px; height: 77px; }
+.entry-welcome .entry-profile-label { font-size: 6px; color: #8c745c; }
+.entry-welcome .entry-profile h2 { font-size: 21px; font-weight: 750; letter-spacing: -.8px; margin-top: 6px; }
+.entry-welcome .entry-profile p { font-size: 7px; color: #8c745c; }
+.entry-welcome .entry-location { color: #42674d; font-size: 8px; margin-top: 9px; }
+.entry-introduction { font-size: 11px; line-height: 1.75; color: #78624a; margin-bottom: 15px; }
+.entry-welcome .entry-start { min-height: 38px; padding: 9px 14px; font-size: 9px; box-shadow: none; }
+.entry-compact-bottom { display: flex; align-items: center; gap: 12px; margin-top: 15px; }
+.guide-rename-trigger { display: inline-flex; align-items: center; gap: 6px; padding: 3px 0; margin-right: auto; font-size: 8px; color: #78624a; background: transparent; }
+.entry-compact-bottom > a { display: inline-flex; color: #382a20; font-size: 13px; }
+.guide-name-form { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 14px; }
+.guide-name-form label { width: 100%; font-size: 12px; }
+.guide-name-form input { width: min(100%,300px); min-height: 44px; padding: 10px 12px; border: 1px solid #382a2040; background: #f7efde; color: #382a20; }
+
+/* Long reads open in a single, consistent detail window. */
+html dialog.journey-detail-dialog { position: fixed; inset: 202px 24px 68px; width: min(720px,calc(100% - 48px)); max-width: calc(100% - 48px); height: fit-content; max-height: calc(100svh - 270px); margin: auto; padding: 0; border: 1px solid #9d754470; background: #fffaf0; color: #382a20; box-shadow: 0 18px 100px #1c1a1a55; overflow: hidden; pointer-events: auto; z-index: 100; }
+html dialog.journey-detail-dialog[open] { display: flex; flex-direction: column; }
+html dialog.journey-detail-dialog::backdrop { background: #2a251e55; backdrop-filter: blur(3px); }
+.journey-dialog-top, .journey-dialog-bottom { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 16px 24px; flex-shrink: 0; }
+.journey-dialog-top { border-bottom: 1px solid #382a2026; }
+.journey-dialog-top > span, .journey-dialog-bottom > span { font-size: 8px; font-weight: 600; letter-spacing: 1.1px; }
+.journey-dialog-close { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid #382a2033; background: #efe3ca; color: #382a20; }
+.journey-dialog-body { padding: 25px; overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+.journey-dialog-body h3 { font-size: 28px; line-height: 1.16; font-weight: 750; letter-spacing: -1px; margin-bottom: 18px; }
+.grove-modal-content { font-size: 14px; line-height: 1.9; }
+.grove-modal-tools { margin-top: 24px; border-top: 1px solid #382a2026; padding-top: 18px; }
+.grove-modal-tools h4 { font-size: 9px; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 10px; color: #42674d; }
+.grove-modal-tools p { font-size: 12px; color: #78624a; line-height: 1.8; }
+.journey-dialog-bottom { border-top: 1px solid #382a2026; }
+.journey-dialog-bottom > button { padding: 4px 0; display: flex; align-items: center; gap: 8px; font-size: 10px; background: transparent; color: #42674d; }
+html:has(dialog[open]) .journey-robot { position: fixed; left: calc(100vw - 76px); top: 177px; width: 72px; height: 94px; }
+html:has(dialog[open]) .journey-robot .robot-bubble { display: none; }
+html .contact-copy.discovery-dock { padding: 20px; border: 1px solid #9d75434d; box-shadow: 5px 5px 0 #382a2014; background: #fffaf0f7; color: #382a20; }
+html .journey-chapter .journey-layout > .contact-copy.discovery-dock { padding: 18px; }
+.contact-copy.discovery-dock .contact-title { font-size: 25px; margin-top: 0; margin-bottom: 10px; }
+.contact-copy.discovery-dock .contact-intro { font-size: 11px; margin-bottom: 13px; }
+.contact-copy.discovery-dock .contact-direct { margin-top: 12px; padding-top: 9px; gap: 5px 15px; }
+.contact-copy.discovery-dock .contact-footer-bottom > p { font-size: 7px; margin-top: 5px; }
+.contact-copy.discovery-dock .contact-footer-bottom > span { display: none; }
+.contact-copy.discovery-dock .contact-copy-status { min-height: 0; }
+
+@media (max-width:760px) {
+  html .world-stage { top: 72px; bottom: 47px; height: auto !important; }
+  .journey-scene-heading { top: 94px; left: 20px; max-width: calc(100% - 40px); }
+  .journey-scene-heading h1, .journey-scene-heading h2, .journey-scene-heading .journey-title { font-size: 22px; letter-spacing: -.7px; }
+  .journey-scene-heading .journey-kicker { font-size: 6.5px; margin-bottom: 7px; letter-spacing: 1px; }
+  html .journey-chapter .discovery-dock { max-height: var(--dock-height,240px); }
+  html .journey-robot[data-robot-mode="greeting"] .robot-bubble { width: 140px; }
+  html .journey-header .entry-copy { left: 20px; top: 157px; width: min(300px,calc(100% - 40px)); max-height: 300px; }
+  .journey-chapter .discovery-dock .journey-card { padding: 14px 16px; }
+  .journey-chapter .discovery-dock .journey-card h3 { font-size: 20px; }
+  .discovery-card .discovery-top { gap: 8px; }
+  .journey-chapter .discovery-dock .discovery-teaser { font-size: 10px !important; }
+  .journey-chapter .discovery-dock .journey-stepper { margin-top: 5px; padding: 2px; }
+  .journey-chapter .discovery-dock .journey-footnote { display: none; }
+  .journey-chapter .discovery-dock .career-stop h3 { font-size: 24px; }
+  .journey-chapter .discovery-dock .career-stop-period { margin-top: 8px; }
+  .journey-chapter .discovery-dock .career-stop-topline { font-size: 7px; }
+  .journey-chapter .discovery-dock .toolbox-group-label { margin-top: 9px; }
+  .journey-chapter .discovery-dock .toolbox-group-description { font-size: 10px; }
+  .journey-chapter .discovery-dock .toolbox-footnote { display: none; }
+  .entry-welcome .entry-profile { margin-bottom: 12px; }
+  .entry-welcome .entry-photo { width: 48px; height: 61px; }
+  .entry-welcome .entry-profile h2 { font-size: 19px; }
+  .entry-introduction { font-size: 10px; margin-bottom: 10px; }
+  .entry-compact-bottom { margin-top: 12px; }
+  html dialog.journey-detail-dialog { inset: 201px 16px 62px; width: calc(100% - 32px); max-width: calc(100% - 32px); max-height: calc(100svh - 263px); }
+  .journey-dialog-top, .journey-dialog-bottom { padding: 12px 18px; }
+  .journey-dialog-body { padding: 20px; }
+  .journey-dialog-body h3 { font-size: 24px; }
+  .grove-modal-content { font-size: 12px; }
+  .grove-modal-tools p { font-size: 11px; }
+  .journey-dialog-bottom > span { display: none; }
+  .journey-dialog-bottom > button { margin-left: auto; }
+  html:has(dialog[open]) .journey-robot { left: calc(100vw - 60px); top: 174px; width: 62px; height: 81px; }
+  html .contact-copy.discovery-dock { padding: 16px; }
+  .contact-copy.discovery-dock .contact-title { font-size: 23px; }
+  .contact-copy.discovery-dock .contact-intro { font-size: 10px; }
+  .contact-copy.discovery-dock .contact-socials a { min-height: 24px; font-size: 8px; }
+  .contact-copy.discovery-dock .contact-direct { gap: 0; }
+  .contact-copy.discovery-dock .contact-direct > div { font-size: 9px; }
+}
+@media (max-height:700px) {
+  html dialog.journey-detail-dialog { inset-block: 165px 58px; max-height: calc(100svh - 223px); }
+  html:has(dialog[open]) .journey-robot { top: 143px; width: 53px; height: 69px; }
+}
+@media (prefers-reduced-motion:reduce) { html .journey-chapter .discovery-dock { transition: none; } }
